@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html Lang ="en">
+<head>
+<style>
+  #topDiv{
+    border: 10px solid purple;
+    padding: 10px;
+    width: 0 auto;
+    text-align: center;
+    margin: 10px;
+  }
+  
+    #midDiv{
+    border: 10px solid palevioletred;
+    padding: 10px;
+    width: 0 auto;
+    text-align: center;
+    margin: 10px;
+  }
+  
+    #innerDiv{
+    border: 10px solid pink;
+    padding: 10px;
+    width: 0 auto;
+    text-align: center;
+    margin: 10px;
+  }
+</style>
+</head>
+<body>
+  <div id="topDiv"> Outer Div
+    <div id="midDiv"> Mid Div
+      <div id="innerDiv">
+        Inner Div
+      </div>
+    </div>
+  </div>
+  
+  
+  <script>
+  
+  document.getElementById("topDiv").
+  addEventListener("click", () => {
+    console.log("Outer Div has been clicked");
+  }, true);
+  
+  document.getElementById("midDiv").
+  addEventListener("click", () => {
+    console.log("Mid Div has been clicked");
+  }, true);
+  
+  document.getElementById("innerDiv").
+  addEventListener("click", () => {
+    console.log("Inner Div has been clicked");
+  }, true);
+  
+  </script>
+</body>

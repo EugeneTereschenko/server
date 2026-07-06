@@ -1,0 +1,185 @@
+
+
+var output = {
+  paths: {
+    number: 0,
+    list: []
+  }
+};
+
+const input = [
+  { question: "What is your marital status?", answers: ["Single", "Married"] },
+  { question: "Are you planning on getting married next year?", answers: ["Yes", "No"] },
+  { question: "How long have you been married?", answers: ["Less than a year", "More than a year"] },
+  { question: "Have you celebrated your one year anniversary?", answers: ["Yes", "No"] }
+];
+
+//var answersResult = [];
+/*
+
+
+function randomChoice(){
+    return Math.random() < 0.5 ? 1 : 2; // Cleaned up your random logic a bit!
+}
+
+
+function testQuestioner() {
+  // Using entries() gives us both the index and the item
+  for (const [indexQuestion, item] of input.entries()) {
+  
+     if (answersResult[0] == 2 && (indexQuestion + 1) == 2){
+        console.log("skipped secons question");
+        answersResult.push(0);
+        continue; 
+    } 
+    console.log(`Question ${indexQuestion + 1}: ${item.question}`);
+    console.log("Answers:");
+    let num = randomChoice();
+    
+
+    item.answers.forEach((answer, indexAnswer) => {
+        if (num == (indexAnswer + 1)) {
+            console.log(`${indexAnswer + 1}: - ${answer}` );
+            answersResult.push(indexAnswer + 1);
+        }
+    });
+        
+    console.log("------");
+    console.log("  Array with answers :", answersResult);
+    
+    // This break works perfectly now!
+    if (answersResult[0] == 1 && (indexQuestion + 1) == 2){
+        break; 
+    }
+    if (answersResult[2] == 1 && (indexQuestion + 1) == 3){
+        console.log("skipped fours question");
+        break; 
+    } 
+
+  }
+
+  return;
+}*/
+
+
+
+
+
+/*
+function findAllPaths(qIndex, currentPath) {
+  // BASE CASE: If we've processed all questions, save the valid path
+  if (qIndex === input.length) {
+    output.paths.list.push([...currentPath]);
+    output.paths.number++;
+    return;
+  }
+
+  // CONDITION 1: Skipped second question if Married (answer 2 for Q1)
+  if (qIndex === 1 && currentPath[0] === 2) {
+    currentPath.push(0); // 0 signifies skipped
+    findAllPaths(qIndex + 1, currentPath);
+    currentPath.pop(); // Backtrack
+    return;
+  }
+
+  // CONDITION 2: Break/End early if Single (answer 1 for Q1) after Q2 is evaluated
+  // In your original logic, if Single, you answer Q2, and then the questionnaire stops.
+  if (qIndex === 2 && currentPath[0] === 1) {
+    output.paths.list.push([...currentPath]);
+    output.paths.number++;
+    return;
+  }
+
+  // CONDITION 3: Skip fourth question if married "Less than a year" (answer 1 for Q3)
+  if (qIndex === 3 && currentPath[2] === 1) {
+    output.paths.list.push([...currentPath]);
+    output.paths.number++;
+    output.paths.list.push(input[2].question, input[2].answer);
+    return;
+  }
+
+  // NORMAL FLOW: Loop through all possible answers for the current question
+  const currentQuestion = input[qIndex];
+  for (let i = 0; i < currentQuestion.answers.length; i++) {
+    const answerValue = i + 1; // 1-based index (1 or 2)
+    
+    currentPath.push(answerValue);     // Choose
+    findAllPaths(qIndex + 1, currentPath); // Explore
+    currentPath.pop();                 // Un-choose (Backtrack)
+  }
+}
+*/
+
+function randomChoice(){
+    return Math.random() < 0.5 ? 1 : 2;
+}
+
+function testQuestioner() {
+  
+  while (output.paths.number < 3) {
+    var answersResult = [];
+    let currentPath = [];
+
+    for (const [indexQuestion, item] of input.entries()) {
+      
+      if (answersResult[0] == 2 && (indexQuestion + 1) == 2){
+          console.log("skipped second question");
+          answersResult.push(0);
+          continue; 
+      } 
+      
+      console.log(`Question ${indexQuestion + 1}: ${item.question}`);
+      console.log("Answers:");
+      let num = randomChoice();
+      
+      item.answers.forEach((answer, indexAnswer) => {
+          if (num == (indexAnswer + 1)) {
+              console.log(`${indexAnswer + 1}: - ${answer}` );
+              answersResult.push(indexAnswer + 1);
+              currentPath.push({ [item.question]: item.answers[indexAnswer] });
+          }
+      });
+          
+      console.log("------");
+      console.log("  Array with answers :", answersResult);
+      
+      if (answersResult[0] == 1 && (indexQuestion + 1) == 2){
+          break; 
+      }
+      if (answersResult[2] == 1 && (indexQuestion + 1) == 3){
+          //console.log("skipped fourth question");
+          break; 
+      } 
+    }
+
+    // FIX 3: Check if this path configuration already exists in our list
+    const currentPathStr = JSON.stringify(currentPath);
+    const isDuplicate = output.paths.list.some(existingPath => JSON.stringify(existingPath) === currentPathStr);
+
+    if (!isDuplicate) {
+        //console.log(">> Found a new unique path! Adding to list...");
+        output.paths.list.push(currentPath);
+        // Safely increment the tracker by 1 for each new structural layout found
+        output.paths.number++; 
+    } else {
+        //console.log(">> Duplicate path generated by random choice. Skipping...");
+    }
+  }
+
+  //console.log("\n--- FINAL OUTPUT ---");
+  //console.log(JSON.stringify(output, null, 2));
+
+  return output;
+}
+
+console.log(JSON.stringify(testQuestioner(), null, 2));
+/*
+function testQuestioner() {
+    //findAllPaths(0, []);
+}
+*/
+// Print the output
+
+testQuestioner();
+
+//

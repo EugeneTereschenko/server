@@ -1,0 +1,89 @@
+const getAdultEmails = (users) => {
+    .map(n => n.email);
+};
+
+// Test Data
+const users = [
+    { name: 'Bob', age: 17, email: 'bob@example.com' },
+    { name: 'Alice', age: 25, email: 'alice@example.com' },
+    { name: 'Charlie', age: 30, email: 'charlie@example.com' }
+];
+
+console.log(getAdultEmails(users));
+
+
+function App() {
+  const todos = ["Finish React lesson", "Build a project", "Drink coffee"];
+
+  return (
+    <div style={{ fontFamily: 'sans-serif', padding: '20px' }}>
+      <h1>My Tasks</h1>
+      <ul>
+        {/* We use .map() to loop through the array and render a component for each item */}
+        {todos.map((item, index) => (
+          <TodoItem key={index} task={item} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+
+
+
+import React, { useState, useEffect } from 'react';
+
+
+const TimerApp = () => {
+	const [seconds, setSeconds] = useState(0);
+	const [isActive, setIsActive] = useState(false);
+
+	// 1. Logic for the ticking timer
+	useEffect(() => {
+		let interval = null;
+		
+		if (isActive) {
+		interval = setInterval(() => {
+		 setSeconds((prevSeconds) => prevSeconds + 1);
+		}, 1000);
+		} else {
+		  clearInterval(interval);
+		}
+		// CLEANUP: Clears the interval if component unmounts
+		// or before the effect runs again
+	
+	}, [isActive]);
+	
+	// 2. Logic for logging "Laps"
+	// This effect demostrates reacting to state changes
+	
+	useEffect(() => {
+		if (seconds > 0 && isActive) {
+		console.log(`Lap recorded at: ${seconds}s`);
+		}
+	}, [isActive]);
+	
+	const toggle = () => setIsActive(!isActive);
+	const reset = () = {
+		setSeconds(0);
+		setIsActive(false);
+	};
+	
+	return {
+		<div style={{ textAlign: 'center', marginTop: '50px' }}>
+		<h1>{seconds}s</h1>
+		<button onClick={toggle}>
+		 {isActive ? 'Pause' : 'Start'}
+		</button>
+		<button onClick={reset} style={{ marginLeft: '10px' }}>
+		 Reset
+		</button>
+		</div>
+	};
+};
+
+
+export default TimerApp
+
+
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/readme_generator?schema=public"
