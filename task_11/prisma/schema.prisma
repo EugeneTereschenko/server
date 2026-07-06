@@ -1,0 +1,21 @@
+// This is your Prisma schema file.
+// It defines the database connection and all data models.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  // Using SQLite for local development – swap the provider and
+  // DATABASE_URL in .env for PostgreSQL/MySQL in production.
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
