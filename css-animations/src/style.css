@@ -1,0 +1,171 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f3f3f3;
+}
+
+.block {
+    width: 200px;
+    height: 75px;
+    border-radius: 10px;
+    margin: 20px;
+    position: relative;
+}
+
+.block1 {
+    animation-name: bgcolor;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    background-color: #ff5733;
+}
+
+@keyframes bgcolor {
+    from {
+        background-color: #ff5733;
+    }
+    to {
+        background-color: #3393ff;
+    }
+}
+
+.block2 {
+    animation-name: bgcolor2;
+    animation-duration: 4s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes bgcolor2 {
+    0% {
+        background-color: #3393ff;
+    }
+    50% {
+        background-color: #33ff42;
+    }
+    100% {
+        background-color: #30b851;
+    }
+}
+
+.block3 {
+    animation-name: blockmove;
+    animation-duration: 6s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    background: #33ff42;
+}
+
+@keyframes blockmove {
+    0% {
+        left: 0;
+        top: 0;
+    }
+    25% {
+        left: 320px;
+        top: 0px;
+    }
+    50% {
+        left: 320px;
+        top: 320px;
+    }
+    75% {
+        left: 0;
+        top: 320px;
+    }
+    100% {
+        left: 0;
+        top: 0;
+    }
+}
+
+.block4 {
+    animation-name: blockcolormove;
+    animation-duration: 5s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 300ms;
+    animation-iteration-count: 5;
+    animation-direction: alternate;
+}
+
+@keyframes blockcolormove {
+    from {
+        left: 0px;
+        top: 0px;
+        background-color: #33fffc;
+    }
+    to {
+        left: 300px;
+        top: 300px;
+        background-color: #30b851;
+    }
+}
+
+.block5 {
+    animation-name: showhide;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes showhide {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.block6 {
+    background: #30b851;
+    animation-name: blockmove;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: reverse;
+}
+
+.block7 {
+    background: #303cb8;
+    animation-name: blockcolormove;
+    animation-duration: 2s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+}
+
+.block8 {
+    background: #ec467b;
+    animation-name: moveleft;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes moveleft {
+    from {
+        left: 0;
+    }
+    to {
+        left: 300px;
+    }
+}
+
+.block9 {
+    background: #e2ec46;
+    animation-name: moveleft;
+    animation-duration: 5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.block10 {
+    background: #ff1737;
+    animation-name: moveleft;
+    animation-duration: 5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+}

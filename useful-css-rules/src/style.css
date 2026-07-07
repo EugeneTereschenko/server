@@ -1,0 +1,204 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+.contact::before {
+    content: '';
+    display: inline-block;
+    margin-right: 10px;
+    width: 1rem;
+    height: 1rem;
+    background-size: cover;
+}
+
+.main-quote {
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #8C92AC;
+}
+
+.main-header {
+    background: linear-gradient(99.9deg, rgba(27, 24, 31, 1) 21.2%, rgba(50, 4, 89, 1) 84.8%);
+    background-color: purple;
+    color: #fff;
+    padding: 2rem;
+}
+
+.avatar-figure {
+    background-image: url('images/stars.jpg');
+    background-color: rgb(47, 47, 91);
+    background-size: cover;
+    margin: 0;
+    padding: 1rem;
+}
+
+.avatar-figure img {
+    border: 3px solid #fff;
+}
+
+.contacts {
+    max-width: 50%;
+    padding: 1rem;
+    border: 3px solid #fff;
+    color: #fff;
+}
+
+.contacts li {
+    list-style: none;
+    display: inline-block;
+}
+
+a.contact:visited {
+    color: rgb(128, 128, 128);
+}
+
+a.contact:active {
+    color: rgb(151, 154, 170);
+}
+
+.contact-phone::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('images/phone-call.svg') no-repeat;
+    margin-right: 5px;
+}
+
+.contact-inst::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('images/instagram-logo.svg') no-repeat;
+}
+
+.contact-twitter::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-image: url('images/twitter.svg') no-repeat;
+}
+
+h1 {
+    padding-bottom: 30px;
+    border-bottom: 3px solid rgb(112, 128, 144);
+}
+
+section {
+    padding: 2rem;
+}
+
+.section.summary {
+    padding: 2rem;
+    text-shadow: 1px 1px 2px pink;
+}
+
+.space {
+    background: url('images/rocket_big.png') no-repeat center, url('images/space.jpg') no-repeat bottom center;
+    float: left;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+section.work-experience {
+    margin-top: 2rem;
+    width: 65%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table, th {
+    letter-spacing: 2px;
+    padding-right: 20px;
+    padding-left: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: left;
+    border: 3px solid purple;
+}
+
+table, td {
+    border: 3px solid purple;
+    letter-spacing: 1px;
+    padding-right: 20px;
+    padding-left: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: left;
+}
+
+.work-experience-years-row {
+    width: 15%;
+}
+
+work-experience-years-col {
+    width: 15%;
+}
+
+.work-experience-job-title-row {
+    width: 20%;
+}
+
+.work-experience-job-title-col {
+    width: 20%;
+}
+
+.work-experience-comment-row {
+    width: 65%;
+}
+
+th {
+    letter-spacing: 2px;
+    padding: 20px;
+    text-align: left;
+}
+
+td {
+    letter-spacing: 1px;
+    padding: 20px;
+    text-align: left;
+}
+
+tfoot th {
+    text-align: right;
+}
+
+thead, tfoot {
+    background-image: url('images/leopardskin.jpg');
+    color: #fff;
+    text-shadow: 1px 1px 1px black;
+}
+
+caption {
+    padding: 20px;
+    position: absolute;
+    bottom: 0;
+    text-align: right;
+    color: hexRgbCSS('#666');
+    font-style: italic;
+    letter-spacing: 1px;
+    padding-right: 20px;
+    padding-left: 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    caption-side: bottom;
+}
+
+.main-footer {
+    background: linear-gradient(99.9deg, rgba(27, 24, 31, 1) 21.2%, rgba(50, 4, 89, 1) 84.8%);
+    background-color: purple;
+    color: #fff;
+    padding: 2rem;
+}

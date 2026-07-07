@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>British Company</title>
+</head>
+<body>
+  <h1>British Company</h1>
+  
+  <!-- Include the compiled JavaScript file -->
+  <script src="britishcompany.js"></script>
+
+  <script>
+    // Add your JavaScript code here if needed
+    // For example, you can interact with the Company, add employees, and display results in the console
+    const arrayLocationCompany = new Company(new CompanyLocationArray());
+    const localStorageLocationCompany = new Company(new CompanyLocationLocalStorage('localStorageKey'));
+
+    const employee1 = new Employee("Employee1", "ProjectX");
+    const employee2 = new Employee("Employee2", "ProjectY");
+
+    arrayLocationCompany.addEmployee(employee1);
+    arrayLocationCompany.addEmployee(employee2);
+
+    localStorageLocationCompany.addEmployee(employee1);
+    localStorageLocationCompany.addEmployee(employee2);
+
+    console.log("Array Location Company Project List:", arrayLocationCompany.getProjectList());
+    console.log("Array Location Company Name List:", arrayLocationCompany.getNameList());
+
+    console.log("LocalStorage Location Company Project List:", localStorageLocationCompany.getProjectList());
+    console.log("LocalStorage Location Company Name List:", localStorageLocationCompany.getNameList());
+  </script>
+</body>
+</html>

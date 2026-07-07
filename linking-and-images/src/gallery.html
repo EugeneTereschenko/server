@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-US" >
+    <head>
+        <meta charset="UTF-8">
+        <title>My gallery page</title>
+        <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+        <style>
+            #picture {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 300px;
+                background-size: cover;
+                background-position: center;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+                display: none;
+            }
+
+            @media (min-width: 1px) and (max-width: 480px) {
+                #picture {
+                    background-image: url('img/pic1.jpg');
+                }
+            }
+
+            @media (min-width: 481px) and (max-width: 780px) {
+                #picture {
+                    background-image: url('img/pic2.jpg');
+                }
+            }
+
+            @media (min-width: 781px) and (max-width: 1024px) {
+                #picture {
+                    background-image: url('img/pic3.jpg');
+                }
+            }
+
+            @media (min-width: 1025px) {
+                #picture {
+                    background-image: url('img/pic4.jpg');
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <main>
+            <h1>Beauty of Nature Picture</h1>
+            <div id="picture">
+                <picture>
+                    <source srcset="img/pic4.jpg" media="(min-width: 1025px)">
+                    <source srcset="img/pic3.jpg" media="(min-width: 781px) and (max-width: 1024px)">
+                    <source srcset="img/pic2.jpg" media="(min-width: 481px) and (max-width: 780px)">
+                    <source srcset="img/pic1.jpg" media="(min-width: 1px) and (max-width: 480px) ">
+                    <img src="img/pic4.jpg" alt="Beauty of Nature">
+                </picture>
+            </div>
+        </main>
+    </body>
+</html>
